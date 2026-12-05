@@ -9,6 +9,7 @@
     accentColor: "#ff0033",
     contrast: "normal",
     logoImage: null,
+    smg4LogoEnabled: false,
     loading: "none"
   };
 
@@ -18,21 +19,14 @@
     currentSettings = { ...DEFAULTS, ...settings };
     const root = document.documentElement;
     const body = document.body;
-
     if (!body) return;
 
     body.setAttribute("ymr-active", "true");
-
     const theme = currentSettings.theme;
     const dark = theme === "dark";
     const custom = theme === "custom";
-
-    const background = custom
-      ? currentSettings.backgroundColor
-      : dark ? "#0f0f0f" : "#ffffff";
-    const panel = custom
-      ? (currentSettings.panelColor || "#181818")
-      : dark ? "#181818" : "#f4f4f4";
+    const background = custom ? currentSettings.backgroundColor : dark ? "#0f0f0f" : "#ffffff";
+    const panel = custom ? (currentSettings.panelColor || "#181818") : dark ? "#181818" : "#f4f4f4";
     const text = dark || custom ? "#f1f1f1" : "#0f0f0f";
     const muted = dark || custom ? "#aaaaaa" : "#606060";
 
@@ -43,7 +37,6 @@
     root.style.setProperty("--ymr-accent", currentSettings.accentColor);
 
     if (currentSettings.backgroundMode === "image" && currentSettings.backgroundImage) {
-      root.style.setProperty("--ymr-bg", `url("${currentSettings.backgroundImage}") center / cover fixed no-repeat`);
       body.style.backgroundImage = `url("${currentSettings.backgroundImage}")`;
       body.style.backgroundSize = "cover";
       body.style.backgroundAttachment = "fixed";
@@ -54,8 +47,12 @@
 
     body.setAttribute("ymr-contrast", currentSettings.contrast);
 
-    if (currentSettings.logoImage) {
-      root.style.setProperty("--ymr-logo", `url("${currentSettings.logoImage}")`);
+    // Preset logo takes precedence; otherwise, use the user's locally selected image.
+    const logo = currentSettings.smg4LogoEnabled
+      ? chrome.runtime.getURL("assets/smg4-logo.svg")
+      : currentSettings.logoImage;
+    if (logo) {
+      root.style.setProperty("--ymr-logo", `url("${logo}")`);
       body.setAttribute("ymr-logo-active", "true");
     } else {
       body.removeAttribute("ymr-logo-active");
@@ -67,7 +64,6 @@
     } else {
       body.removeAttribute("ymr-loading");
     }
-
     root.dataset.ymrTheme = theme;
   }
 
@@ -78,15 +74,9 @@
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local") return;
-
     const changed = {};
-    for (const [key, change] of Object.entries(changes)) {
-      changed[key] = change.newValue;
-    }
-
-    if (document.body) {
-      applySettings({ ...currentSettings, ...changed });
-    }
+    for (const [key, change] of Object.entries(changes)) changed[key] = change.newValue;
+    applySettings({ ...currentSettings, ...changed });
   });
 
   const observer = new MutationObserver(() => {
@@ -94,8 +84,5 @@
       applySettings(currentSettings);
     }
   });
-
-  if (document.documentElement) {
-    observer.observe(document.documentElement, { childList: true, subtree: true });
-  }
+  if (document.documentElement) observer.observe(document.documentElement, { childList: true, subtree: true });
 })();

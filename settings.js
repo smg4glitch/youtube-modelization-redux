@@ -9,6 +9,7 @@
     accentColor: "#ff0033",
     contrast: "normal",
     logoImage: null,
+    smg4LogoEnabled: false,
     loading: "none"
   };
 
@@ -20,6 +21,10 @@
       if (!file) return resolve(null);
       if (file.size > 5 * 1024 * 1024) {
         reject(new Error("Please choose an image smaller than 5 MB."));
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        reject(new Error("Please choose an image file."));
         return;
       }
       const reader = new FileReader();
@@ -35,12 +40,8 @@
   }
 
   async function populate() {
-    chrome.storage.local.get(DEFAULTS, async (settings) => {
-      if (chrome.runtime.lastError) {
-        setStatus("Settings could not be loaded.", true);
-        return;
-      }
-
+    try {
+      const settings = { ...DEFAULTS, ...await chrome.storage.local.get(DEFAULTS) };
       const theme = form.querySelector(`[name="theme"][value="${settings.theme}"]`);
       if (theme) theme.checked = true;
       form.elements.backgroundMode.value = settings.backgroundMode;
@@ -48,15 +49,28 @@
       form.elements.accentColor.value = settings.accentColor;
       form.elements.contrast.value = settings.contrast;
       form.elements.loading.value = settings.loading;
-    });
+      form.elements.smg4LogoEnabled.checked = Boolean(settings.smg4LogoEnabled);
+    } catch {
+      setStatus("Settings could not be loaded.", true);
+    }
   }
+
+  // Store the preset switch immediately so an open YouTube tab updates without a save/reload step.
+  form.elements.smg4LogoEnabled.addEventListener("change", async (event) => {
+    try {
+      await chrome.storage.local.set({ smg4LogoEnabled: event.currentTarget.checked });
+      setStatus(event.currentTarget.checked ? "SMG4 Logo enabled." : "SMG4 Logo disabled.");
+    } catch {
+      setStatus("The logo setting could not be saved.", true);
+    }
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     try {
       const data = new FormData(form);
-      const existing = await chrome.storage.local.get(DEFAULTS);
+      const existing = { ...DEFAULTS, ...await chrome.storage.local.get(DEFAULTS) };
       const backgroundFile = form.elements.backgroundImage.files[0];
       const logoFile = form.elements.logoImage.files[0];
 
@@ -75,6 +89,7 @@
         accentColor: data.get("accentColor") || "#ff0033",
         contrast: data.get("contrast") || "normal",
         logoImage,
+        smg4LogoEnabled: form.elements.smg4LogoEnabled.checked,
         loading: data.get("loading") || "none"
       };
 
@@ -87,20 +102,29 @@
 
   document.querySelector("#remove-logo").addEventListener("click", async () => {
     form.elements.logoImage.value = "";
-    await chrome.storage.local.set({ logoImage: null });
-    setStatus("Custom logo removed.");
+    try {
+      await chrome.storage.local.set({ logoImage: null, smg4LogoEnabled: false });
+      form.elements.smg4LogoEnabled.checked = false;
+      setStatus("Custom logo removed; the original YouTube logo is restored.");
+    } catch {
+      setStatus("The logo setting could not be updated.", true);
+    }
   });
 
   document.querySelector("#reset-defaults").addEventListener("click", async () => {
-    await chrome.storage.local.set(DEFAULTS);
-    form.reset();
-    form.querySelector('[name="theme"][value="dark"]').checked = true;
-    form.elements.backgroundMode.value = DEFAULTS.backgroundMode;
-    form.elements.backgroundColor.value = DEFAULTS.backgroundColor;
-    form.elements.accentColor.value = DEFAULTS.accentColor;
-    form.elements.contrast.value = DEFAULTS.contrast;
-    form.elements.loading.value = DEFAULTS.loading;
-    setStatus("Reset to YouTube defaults.");
+    try {
+      await chrome.storage.local.set(DEFAULTS);
+      form.reset();
+      form.querySelector('[name="theme"][value="dark"]').checked = true;
+      form.elements.backgroundMode.value = DEFAULTS.backgroundMode;
+      form.elements.backgroundColor.value = DEFAULTS.backgroundColor;
+      form.elements.accentColor.value = DEFAULTS.accentColor;
+      form.elements.contrast.value = DEFAULTS.contrast;
+      form.elements.loading.value = DEFAULTS.loading;
+      setStatus("Reset to YouTube defaults.");
+    } catch {
+      setStatus("Settings could not be reset.", true);
+    }
   });
 
   populate();

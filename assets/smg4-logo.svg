@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="SMG4-style blue and white logo">
+  <!-- Local vector mark inspired by the user-provided blue-and-white SMG4 image. -->
+  <path fill="#3d7de8" d="M320 10c-116 0-210 65-230 155-7 32-4 60 7 82-47 4-82 31-82 66 0 27 20 41 47 37 34-5 52-37 77-45 21-7 47 0 79 16 32 16 65 26 102 26 58 0 101-26 135-57 26 19 54 28 86 23 48-7 81-43 81-87 0-44-35-81-82-87C515 72 427 10 320 10z"/>
+  <text x="320" y="235" text-anchor="middle" fill="#fff" stroke="#2459b5" stroke-width="5" paint-order="stroke" font-family="Arial, Helvetica, sans-serif" font-size="170" font-weight="900" letter-spacing="-12">SMG4</text>
+</svg>

@@ -32,6 +32,7 @@
 
         <label for="background-color">Background color</label>
         <input id="background-color" name="backgroundColor" type="color">
+        <label for="background-image">Choose a local background image</label>
         <input id="background-image" name="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
 
         <label for="accent-color">Accent color</label>
@@ -46,8 +47,13 @@
 
       <section class="card" aria-labelledby="logo-heading">
         <h2 id="logo-heading">Visible logo</h2>
-        <p>Replaces only the visible YouTube logo UI element. It does not change tabs, URLs, metadata, or browser security UI.</p>
-        <label for="logo-image">Choose a local logo image</label>
+        <p>Personal visual customization only: changes the visible logo on the YouTube page, not the tab title, URLs, metadata, or browser security UI.</p>
+        <label class="check-option" for="smg4-logo">
+          <input id="smg4-logo" name="smg4LogoEnabled" type="checkbox">
+          <span>SMG4 Logo</span>
+        </label>
+        <p class="hint">Turn this on to use the included local SMG4-style logo. It updates immediately on open YouTube tabs; refresh the page if needed.</p>
+        <label for="logo-image">Or choose your own local logo image</label>
         <input id="logo-image" name="logoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
         <button type="button" id="remove-logo" class="secondary">Remove custom logo</button>
       </section>
