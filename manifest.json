@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Modelization Redux",
+  "description": "Personal visual-only customization for YouTube.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://youtube.com/*",
+        "https://*.youtube.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_page": "settings.html"
+}

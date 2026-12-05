@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Modelization Redux</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="settings-shell">
+    <header>
+      <p class="eyebrow">Personal visual customization</p>
+      <h1>YouTube Modelization Redux</h1>
+      <p class="intro">Style YouTube locally in this browser. This extension does not change account or browsing behavior.</p>
+    </header>
+
+    <form id="settings-form">
+      <section class="card" aria-labelledby="theme-heading">
+        <h2 id="theme-heading">Theme</h2>
+        <fieldset>
+          <legend>Choose a theme</legend>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="custom"> Custom colors</label>
+        </fieldset>
+
+        <label for="background-mode">Background</label>
+        <select id="background-mode" name="backgroundMode">
+          <option value="solid">Solid color</option>
+          <option value="image">Local image</option>
+        </select>
+
+        <label for="background-color">Background color</label>
+        <input id="background-color" name="backgroundColor" type="color">
+        <input id="background-image" name="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+
+        <label for="accent-color">Accent color</label>
+        <input id="accent-color" name="accentColor" type="color">
+
+        <label for="contrast">Interface contrast</label>
+        <select id="contrast" name="contrast">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+        </select>
+      </section>
+
+      <section class="card" aria-labelledby="logo-heading">
+        <h2 id="logo-heading">Visible logo</h2>
+        <p>Replaces only the visible YouTube logo UI element. It does not change tabs, URLs, metadata, or browser security UI.</p>
+        <label for="logo-image">Choose a local logo image</label>
+        <input id="logo-image" name="logoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+        <button type="button" id="remove-logo" class="secondary">Remove custom logo</button>
+      </section>
+
+      <section class="card" aria-labelledby="loading-heading">
+        <h2 id="loading-heading">Loading appearance</h2>
+        <label for="loading">Loading animation or mark</label>
+        <select id="loading" name="loading">
+          <option value="none">YouTube original appearance</option>
+          <option value="pulse">Subtle pulse</option>
+          <option value="progress">Accent progress mark</option>
+        </select>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="primary">Save settings</button>
+        <button type="button" id="reset-defaults" class="danger">Reset to YouTube defaults</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>
