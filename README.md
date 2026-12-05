@@ -1,2 +1,2 @@
-# smg4-media-soundtrack
-A media player where you can listen songs from my video!
+# youtube-modelization-redux
+A YouTube page editor where you can change your YouTube default theme to a smg4 version of YouTube
