@@ -10,6 +10,7 @@
     contrast: "normal",
     logoImage: null,
     smg4LogoEnabled: false,
+    smg4ThemeEnabled: false,
     loading: "none"
   };
 
@@ -50,20 +51,23 @@
       form.elements.contrast.value = settings.contrast;
       form.elements.loading.value = settings.loading;
       form.elements.smg4LogoEnabled.checked = Boolean(settings.smg4LogoEnabled);
+      form.elements.smg4ThemeEnabled.checked = Boolean(settings.smg4ThemeEnabled);
     } catch {
       setStatus("Settings could not be loaded.", true);
     }
   }
 
-  // Store the preset switch immediately so an open YouTube tab updates without a save/reload step.
-  form.elements.smg4LogoEnabled.addEventListener("change", async (event) => {
-    try {
-      await chrome.storage.local.set({ smg4LogoEnabled: event.currentTarget.checked });
-      setStatus(event.currentTarget.checked ? "SMG4 Logo enabled." : "SMG4 Logo disabled.");
-    } catch {
-      setStatus("The logo setting could not be saved.", true);
-    }
-  });
+  // Preset switches save immediately and update already-open YouTube tabs.
+  for (const control of [form.elements.smg4LogoEnabled, form.elements.smg4ThemeEnabled]) {
+    control.addEventListener("change", async (event) => {
+      try {
+        await chrome.storage.local.set({ [event.currentTarget.name]: event.currentTarget.checked });
+        setStatus(event.currentTarget.checked ? `${event.currentTarget.nextElementSibling.textContent} enabled.` : `${event.currentTarget.nextElementSibling.textContent} disabled.`);
+      } catch {
+        setStatus("The preset setting could not be saved.", true);
+      }
+    });
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -73,15 +77,10 @@
       const existing = { ...DEFAULTS, ...await chrome.storage.local.get(DEFAULTS) };
       const backgroundFile = form.elements.backgroundImage.files[0];
       const logoFile = form.elements.logoImage.files[0];
+      const backgroundImage = backgroundFile ? await readFileAsDataUrl(backgroundFile) : existing.backgroundImage;
+      const logoImage = logoFile ? await readFileAsDataUrl(logoFile) : existing.logoImage;
 
-      const backgroundImage = backgroundFile
-        ? await readFileAsDataUrl(backgroundFile)
-        : existing.backgroundImage;
-      const logoImage = logoFile
-        ? await readFileAsDataUrl(logoFile)
-        : existing.logoImage;
-
-      const settings = {
+      await chrome.storage.local.set({
         theme: data.get("theme") || "dark",
         backgroundMode: data.get("backgroundMode") || "solid",
         backgroundColor: data.get("backgroundColor") || "#0f0f0f",
@@ -90,10 +89,9 @@
         contrast: data.get("contrast") || "normal",
         logoImage,
         smg4LogoEnabled: form.elements.smg4LogoEnabled.checked,
+        smg4ThemeEnabled: form.elements.smg4ThemeEnabled.checked,
         loading: data.get("loading") || "none"
-      };
-
-      await chrome.storage.local.set(settings);
+      });
       setStatus("Settings saved locally.");
     } catch (error) {
       setStatus(error.message || "Settings could not be saved.", true);

@@ -14,11 +14,9 @@ ytd-app {
   background: var(--ymr-bg) !important;
 }
 
-body[ymr-active="true"] {
-  color: var(--ymr-text);
-}
+body[ymr-active="true"] { color: var(--ymr-text); }
 
-/* Maintain a readable, conventional YouTube page structure. */
+/* Maintain YouTube's ordinary page structure while theming broad UI containers. */
 body[ymr-active="true"] ytd-masthead,
 body[ymr-active="true"] #masthead-container,
 body[ymr-active="true"] #guide,
@@ -34,17 +32,13 @@ body[ymr-active="true"] ytd-rich-grid-renderer,
 body[ymr-active="true"] ytd-section-list-renderer,
 body[ymr-active="true"] ytd-watch-flexy,
 body[ymr-active="true"] ytd-browse,
-body[ymr-active="true"] ytd-search {
-  background: transparent;
-}
+body[ymr-active="true"] ytd-search { background: transparent; }
 
 body[ymr-active="true"] ytd-rich-item-renderer,
 body[ymr-active="true"] ytd-grid-video-renderer,
 body[ymr-active="true"] ytd-compact-video-renderer,
 body[ymr-active="true"] ytd-video-meta-block,
-body[ymr-active="true"] ytd-rich-metadata-row-renderer {
-  border-radius: 12px;
-}
+body[ymr-active="true"] ytd-rich-metadata-row-renderer { border-radius: 12px; }
 
 body[ymr-active="true"] yt-chip-cloud-chip-renderer,
 body[ymr-active="true"] ytd-button-renderer,
@@ -53,9 +47,7 @@ body[ymr-active="true"] ytd-toggle-button-renderer {
 }
 
 body[ymr-active="true"] #search-input,
-body[ymr-active="true"] ytd-searchbox {
-  border-radius: 999px;
-}
+body[ymr-active="true"] ytd-searchbox { border-radius: 999px; }
 
 body[ymr-active="true"] #search-input input,
 body[ymr-active="true"] input#search {
@@ -64,24 +56,18 @@ body[ymr-active="true"] input#search {
 }
 
 body[ymr-active="true"] ytd-searchbox #search,
-body[ymr-active="true"] ytd-searchbox #search-icon-legacy {
-  border-color: var(--ymr-border) !important;
-}
+body[ymr-active="true"] ytd-searchbox #search-icon-legacy { border-color: var(--ymr-border) !important; }
 
 body[ymr-active="true"] a,
 body[ymr-active="true"] button,
-body[ymr-active="true"] [role="button"] {
-  outline-offset: 3px;
-}
+body[ymr-active="true"] [role="button"] { outline-offset: 3px; }
 
 body[ymr-active="true"] :focus-visible {
   outline: 3px solid var(--ymr-accent) !important;
   outline-offset: 3px;
 }
 
-body[ymr-active="true"] .yt-spec-icon-shape {
-  color: inherit;
-}
+body[ymr-active="true"] .yt-spec-icon-shape { color: inherit; }
 
 /* Optional local logo: replace only the visible masthead logo area. */
 body[ymr-logo-active="true"] ytd-masthead #logo,
@@ -99,9 +85,7 @@ body[ymr-logo-active="true"] ytd-masthead #logo svg,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon svg,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon-container svg,
 body[ymr-logo-active="true"] ytd-masthead #logo yt-icon-shape,
-body[ymr-logo-active="true"] ytd-masthead #logo-icon-container yt-icon-shape {
-  opacity: 0;
-}
+body[ymr-logo-active="true"] ytd-masthead #logo-icon-container yt-icon-shape { opacity: 0; }
 
 body[ymr-loading="pulse"] ytp-spinner,
 body[ymr-loading="pulse"] #spinnerContainer,
@@ -111,17 +95,44 @@ body[ymr-loading="pulse"] yt-icon-button[aria-label*="loading"] {
 }
 
 body[ymr-loading="progress"] ytd-progress-bar,
-body[ymr-loading="progress"] ytd-page-manager::before {
-  box-shadow: 0 0 8px var(--ymr-accent);
+body[ymr-loading="progress"] ytd-page-manager::before { box-shadow: 0 0 8px var(--ymr-accent); }
+
+body[ymr-contrast="high"] { --ymr-border: rgba(255, 255, 255, 0.28); }
+body[ymr-contrast="high"] { text-shadow: 0 0 1px rgba(0, 0, 0, 0.35); }
+
+/* SMG4 preset: bundled abstract blue motif and coordinated controls. */
+body[ymr-smg4-theme="true"] {
+  --ymr-accent: #72baff;
+  --ymr-panel: #174987;
+  --ymr-text: #ffffff;
+  --ymr-muted: #e0edff;
+  --ymr-border: rgba(220, 239, 255, 0.38);
+  background-color: #326fce !important;
+  background-image: var(--ymr-smg4-wallpaper) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
 }
 
-body[ymr-contrast="high"] {
-  --ymr-border: rgba(255, 255, 255, 0.28);
+body[ymr-smg4-theme="true"] ytd-app,
+body[ymr-smg4-theme="true"] html,
+html:has(body[ymr-smg4-theme="true"]) ytd-app { background: transparent !important; }
+
+body[ymr-smg4-theme="true"] ytd-masthead,
+body[ymr-smg4-theme="true"] #masthead-container,
+body[ymr-smg4-theme="true"] #guide,
+body[ymr-smg4-theme="true"] ytd-guide-renderer,
+body[ymr-smg4-theme="true"] ytd-mini-guide-renderer,
+body[ymr-smg4-theme="true"] ytd-popup-container,
+body[ymr-smg4-theme="true"] tp-yt-iron-dropdown {
+  background-color: rgba(17, 58, 112, 0.94) !important;
+  border-color: var(--ymr-border) !important;
 }
 
-body[ymr-contrast="high"] {
-  text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
-}
+body[ymr-smg4-theme="true"] ytd-rich-grid-renderer,
+body[ymr-smg4-theme="true"] ytd-watch-flexy,
+body[ymr-smg4-theme="true"] ytd-browse,
+body[ymr-smg4-theme="true"] ytd-search { background: transparent !important; }
 
 @keyframes ymr-pulse {
   0%, 100% { opacity: 0.55; }
@@ -130,9 +141,7 @@ body[ymr-contrast="high"] {
 
 @media (max-width: 720px) {
   body[ymr-active="true"] ytd-rich-item-renderer,
-  body[ymr-active="true"] ytd-compact-video-renderer {
-    border-radius: 8px;
-  }
+  body[ymr-active="true"] ytd-compact-video-renderer { border-radius: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

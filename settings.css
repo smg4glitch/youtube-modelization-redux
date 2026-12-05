@@ -12,11 +12,7 @@ body {
   color: #f4f6fb;
 }
 
-.settings-shell {
-  width: min(720px, calc(100% - 32px));
-  margin: 32px auto 48px;
-}
-
+.settings-shell { width: min(720px, calc(100% - 32px)); margin: 32px auto 48px; }
 header { margin-bottom: 20px; }
 .eyebrow {
   margin: 0 0 4px;
@@ -49,14 +45,12 @@ fieldset {
 
 label, legend { display: block; }
 label { margin: 12px 0 6px; }
-fieldset label { margin: 0; }
+fieldset label, label.check-option { margin: 0; }
+.check-option { display: flex; align-items: center; gap: 10px; }
+.check-option input { width: 22px; height: 22px; min-height: 22px; accent-color: #4d86eb; }
+.hint { color: #c4c9d4; font-size: 0.95rem; }
 
-input, select, button {
-  min-height: 44px;
-  border-radius: 8px;
-  font: inherit;
-}
-
+input, select, button { min-height: 44px; border-radius: 8px; font: inherit; }
 input[type="color"] { width: 72px; padding: 4px; }
 input[type="file"] { width: 100%; }
 select, input[type="file"] {
@@ -76,10 +70,7 @@ button {
 
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #79a7ff;
-  outline-offset: 3px;
-}
+select:focus-visible { outline: 3px solid #79a7ff; outline-offset: 3px; }
 
 .primary { background: #356ad4; color: #fff; }
 .secondary { background: #303641; color: #fff; }

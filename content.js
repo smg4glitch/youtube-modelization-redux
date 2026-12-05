@@ -10,6 +10,7 @@
     contrast: "normal",
     logoImage: null,
     smg4LogoEnabled: false,
+    smg4ThemeEnabled: false,
     loading: "none"
   };
 
@@ -46,6 +47,7 @@
     }
 
     body.setAttribute("ymr-contrast", currentSettings.contrast);
+    body.toggleAttribute("ymr-smg4-theme", Boolean(currentSettings.smg4ThemeEnabled));
 
     // Preset logo takes precedence; otherwise, use the user's locally selected image.
     const logo = currentSettings.smg4LogoEnabled

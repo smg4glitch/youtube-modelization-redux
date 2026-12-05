@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4387f1"/>
+      <stop offset="0.55" stop-color="#3474d8"/>
+      <stop offset="1" stop-color="#163d77"/>
+    </linearGradient>
+    <pattern id="motif" width="230" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <g fill="none" stroke="#d7e8ff" stroke-opacity=".54" stroke-width="3">
+        <circle cx="48" cy="42" r="20"/><path d="M31 40q17-28 34 0v12H31zM39 42h1m16 0h1"/>
+        <path d="M143 28l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/>
+        <circle cx="184" cy="126" r="23"/><path d="M168 127q16-22 32 0m-26 8q10 8 20 0"/>
+        <path d="M40 118q17-20 34 0v22H40zM46 118l-9-10m31 10 9-10m-21 7v7"/>
+        <path d="M112 149q12-22 24 0-12 20-24 0zm12-15v30m-12-15h24"/>
+      </g>
+      <g fill="#f1f7ff" fill-opacity=".85"><circle cx="102" cy="68" r="4"/><circle cx="218" cy="36" r="5"/><circle cx="91" cy="166" r="4"/></g>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#001c50" stop-opacity=".48"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#motif)"/>
+  <rect width="1600" height="1000" fill="url(#shade)"/>
+</svg>
