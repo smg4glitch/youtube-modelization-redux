@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Smiling character head wearing a blue cap">
+  <!-- Local vector-style loading mark based on the user-provided reference image. -->
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4166ff"/><stop offset="1" stop-color="#17257f"/></linearGradient>
+    <radialGradient id="skin" cx="45%" cy="35%" r="70%"><stop stop-color="#ffd0b5"/><stop offset="1" stop-color="#e88a78"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#315cff"/><stop offset="1" stop-color="#101b70"/></linearGradient>
+  </defs>
+  <path fill="#171525" d="M39 113Q37 58 86 43q49-18 100 8 34 19 31 66l-8 39H45z"/>
+  <ellipse cx="47" cy="151" rx="17" ry="29" fill="#d98c79"/><ellipse cx="209" cy="151" rx="17" ry="29" fill="#d98c79"/>
+  <path fill="url(#skin)" d="M53 109q4-39 75-41 70 0 76 41l-7 54q-7 46-69 56-62-10-69-56z"/>
+  <path fill="url(#cap)" stroke="#101c72" stroke-width="5" d="M27 109Q29 26 116 16q77-9 112 57 8 16 4 38-42-21-83-19-62 0-122 26z"/>
+  <path fill="url(#rim)" stroke="#101765" stroke-width="5" d="M25 105q57-29 126-24 47 3 82 22-4 22-39 27-82-23-169 8-16-12 0-33z"/>
+  <path fill="#f2f1f0" stroke="#c9d4ff" stroke-width="4" d="m107 43 23-10 23 10-3 25-20 12-20-12z"/>
+  <path fill="#263bd0" d="m116 48 19-4v7l-11 2v5q13-4 13 5 0 10-18 10v-7q10 1 10-3 0-3-13 1z"/>
+  <path fill="#171525" d="M48 111q12-41 37-41 8 31 26 39 15-28 33-37 5 25 25 34 13-22 31-20l10 34q-38-16-64-4-19 8-33 26-9-24-29-28-19-4-36 11z"/>
+  <ellipse cx="91" cy="143" rx="20" ry="28" fill="#fff"/><ellipse cx="165" cy="143" rx="20" ry="28" fill="#fff"/>
+  <ellipse cx="94" cy="150" rx="10" ry="17" fill="#101522"/><ellipse cx="162" cy="150" rx="10" ry="17" fill="#101522"/>
+  <ellipse cx="96" cy="155" rx="5" ry="8" fill="#1676e8"/><ellipse cx="160" cy="155" rx="5" ry="8" fill="#1676e8"/>
+  <path fill="#ed9e8e" d="M116 174q12-12 24 0 3 12-12 15-15-3-12-15z"/>
+  <path fill="#681f25" stroke="#fff0e8" stroke-width="3" d="M89 192q39 13 78 0-6 28-39 30-32-2-39-30z"/>
+</svg>

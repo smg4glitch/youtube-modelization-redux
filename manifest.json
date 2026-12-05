@@ -4,15 +4,10 @@
   "description": "Personal visual-only customization for YouTube.",
   "version": "1.0.0",
   "permissions": ["storage"],
-  "host_permissions": [
-    "https://*.youtube.com/*"
-  ],
+  "host_permissions": ["https://*.youtube.com/*"],
   "content_scripts": [
     {
-      "matches": [
-        "https://youtube.com/*",
-        "https://*.youtube.com/*"
-      ],
+      "matches": ["https://youtube.com/*", "https://*.youtube.com/*"],
       "css": ["styles.css"],
       "js": ["content.js"],
       "run_at": "document_start"
@@ -20,7 +15,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["assets/smg4-logo.svg", "assets/smg4-pattern.svg"],
+      "resources": ["assets/smg4-logo.svg", "assets/smg4-pattern.svg", "assets/smg4-loading-head.svg"],
       "matches": ["https://youtube.com/*", "https://*.youtube.com/*"]
     }
   ],

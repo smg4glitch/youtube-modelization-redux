@@ -23,27 +23,22 @@
           <label><input type="radio" name="theme" value="light"> Light</label>
           <label><input type="radio" name="theme" value="custom"> Custom colors</label>
         </fieldset>
-
         <label class="check-option" for="smg4-theme">
           <input id="smg4-theme" name="smg4ThemeEnabled" type="checkbox">
           <span>Apply SMG4 theme</span>
         </label>
-        <p class="hint">Applies a local blue patterned wallpaper and coordinated blue interface colors. The preset is visual-only; it does not change YouTube functionality.</p>
-
+        <p class="hint">Applies a bundled local blue patterned wallpaper and coordinated colors. Visual-only; it does not change YouTube functionality.</p>
         <label for="background-mode">Background</label>
         <select id="background-mode" name="backgroundMode">
           <option value="solid">Solid color</option>
           <option value="image">Local image</option>
         </select>
-
         <label for="background-color">Background color</label>
         <input id="background-color" name="backgroundColor" type="color">
         <label for="background-image">Choose a local background image</label>
         <input id="background-image" name="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
-
         <label for="accent-color">Accent color</label>
         <input id="accent-color" name="accentColor" type="color">
-
         <label for="contrast">Interface contrast</label>
         <select id="contrast" name="contrast">
           <option value="normal">Normal</option>
@@ -58,7 +53,7 @@
           <input id="smg4-logo" name="smg4LogoEnabled" type="checkbox">
           <span>SMG4 Logo</span>
         </label>
-        <p class="hint">Turn this on to use the included local SMG4-style logo. It updates immediately on open YouTube tabs; refresh the page if needed.</p>
+        <p class="hint">Use the included local SMG4-style logo in the visible masthead area.</p>
         <label for="logo-image">Or choose your own local logo image</label>
         <input id="logo-image" name="logoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
         <button type="button" id="remove-logo" class="secondary">Remove custom logo</button>
@@ -72,6 +67,11 @@
           <option value="pulse">Subtle pulse</option>
           <option value="progress">Accent progress mark</option>
         </select>
+        <label class="check-option" for="smg4-loading-logo">
+          <input id="smg4-loading-logo" name="smg4LoadingLogoEnabled" type="checkbox">
+          <span>Apply SMG4's head as loading logo</span>
+        </label>
+        <p class="hint">Shows a bundled local head illustration only in the video-player loading spinner. It does not replace the page logo or change playback.</p>
       </section>
 
       <div class="actions">

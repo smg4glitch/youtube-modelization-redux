@@ -1,4 +1,4 @@
-/* YouTube Modelization Redux - baseline and user-defined visual variables. */
+/* YouTube Modelization Redux - visual-only page styling. */
 :root {
   --ymr-accent: #ff0033;
   --ymr-bg: #0f0f0f;
@@ -7,16 +7,10 @@
   --ymr-muted: #aaaaaa;
   --ymr-border: rgba(255, 255, 255, 0.12);
 }
-
-html[dark],
-html[dark] body,
-ytd-app {
-  background: var(--ymr-bg) !important;
-}
-
+html[dark], html[dark] body, ytd-app { background: var(--ymr-bg) !important; }
 body[ymr-active="true"] { color: var(--ymr-text); }
 
-/* Maintain YouTube's ordinary page structure while theming broad UI containers. */
+/* Broad, semantic YouTube components; no functionality or navigation is removed. */
 body[ymr-active="true"] ytd-masthead,
 body[ymr-active="true"] #masthead-container,
 body[ymr-active="true"] #guide,
@@ -27,60 +21,38 @@ body[ymr-active="true"] tp-yt-iron-dropdown {
   background-color: var(--ymr-panel) !important;
   border-color: var(--ymr-border) !important;
 }
-
 body[ymr-active="true"] ytd-rich-grid-renderer,
 body[ymr-active="true"] ytd-section-list-renderer,
 body[ymr-active="true"] ytd-watch-flexy,
 body[ymr-active="true"] ytd-browse,
 body[ymr-active="true"] ytd-search { background: transparent; }
-
 body[ymr-active="true"] ytd-rich-item-renderer,
 body[ymr-active="true"] ytd-grid-video-renderer,
 body[ymr-active="true"] ytd-compact-video-renderer,
 body[ymr-active="true"] ytd-video-meta-block,
 body[ymr-active="true"] ytd-rich-metadata-row-renderer { border-radius: 12px; }
-
 body[ymr-active="true"] yt-chip-cloud-chip-renderer,
 body[ymr-active="true"] ytd-button-renderer,
-body[ymr-active="true"] ytd-toggle-button-renderer {
-  --yt-spec-call-to-action: var(--ymr-accent) !important;
-}
-
+body[ymr-active="true"] ytd-toggle-button-renderer { --yt-spec-call-to-action: var(--ymr-accent) !important; }
 body[ymr-active="true"] #search-input,
 body[ymr-active="true"] ytd-searchbox { border-radius: 999px; }
-
 body[ymr-active="true"] #search-input input,
-body[ymr-active="true"] input#search {
-  color: var(--ymr-text) !important;
-  background: transparent !important;
-}
-
+body[ymr-active="true"] input#search { color: var(--ymr-text) !important; background: transparent !important; }
 body[ymr-active="true"] ytd-searchbox #search,
 body[ymr-active="true"] ytd-searchbox #search-icon-legacy { border-color: var(--ymr-border) !important; }
-
 body[ymr-active="true"] a,
 body[ymr-active="true"] button,
 body[ymr-active="true"] [role="button"] { outline-offset: 3px; }
-
-body[ymr-active="true"] :focus-visible {
-  outline: 3px solid var(--ymr-accent) !important;
-  outline-offset: 3px;
-}
-
+body[ymr-active="true"] :focus-visible { outline: 3px solid var(--ymr-accent) !important; outline-offset: 3px; }
 body[ymr-active="true"] .yt-spec-icon-shape { color: inherit; }
 
-/* Optional local logo: replace only the visible masthead logo area. */
+/* Optional custom logo affects only the visible masthead mark. */
 body[ymr-logo-active="true"] ytd-masthead #logo,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon-container {
-  width: 98px;
-  max-width: 98px;
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: contain;
-  background-image: var(--ymr-logo);
+  width: 98px; max-width: 98px; background-repeat: no-repeat;
+  background-position: left center; background-size: contain; background-image: var(--ymr-logo);
 }
-
 body[ymr-logo-active="true"] ytd-masthead #logo svg,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon svg,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon-container svg,
@@ -88,68 +60,51 @@ body[ymr-logo-active="true"] ytd-masthead #logo yt-icon-shape,
 body[ymr-logo-active="true"] ytd-masthead #logo-icon-container yt-icon-shape { opacity: 0; }
 
 body[ymr-loading="pulse"] ytp-spinner,
-body[ymr-loading="pulse"] #spinnerContainer,
-body[ymr-loading="pulse"] yt-icon-button[aria-label*="loading"] {
-  filter: drop-shadow(0 0 5px var(--ymr-accent));
-  animation: ymr-pulse 1.2s ease-in-out infinite;
+body[ymr-loading="pulse"] #spinnerContainer { filter: drop-shadow(0 0 5px var(--ymr-accent)); animation: ymr-pulse 1.2s ease-in-out infinite; }
+body[ymr-loading="progress"] ytd-progress-bar { box-shadow: 0 0 8px var(--ymr-accent); }
+
+/* Loading illustration overlays the player's existing spinner; no page-level overlay is added. */
+body[ymr-loading-logo="true"] .ytp-spinner { position: relative; background: transparent !important; }
+body[ymr-loading-logo="true"] .ytp-spinner::after {
+  content: ""; position: absolute; inset: 0; background-image: var(--ymr-loading-logo);
+  background-position: center; background-repeat: no-repeat; background-size: contain;
+  animation: ymr-loading-bob 1.5s ease-in-out infinite; pointer-events: none;
 }
+body[ymr-loading-logo="true"] .ytp-spinner > *,
+body[ymr-loading-logo="true"] .ytp-spinner-container,
+body[ymr-loading-logo="true"] .ytp-spinner-rotator { opacity: 0 !important; }
 
-body[ymr-loading="progress"] ytd-progress-bar,
-body[ymr-loading="progress"] ytd-page-manager::before { box-shadow: 0 0 8px var(--ymr-accent); }
+body[ymr-contrast="high"] { --ymr-border: rgba(255,255,255,.28); }
+body[ymr-contrast="high"] { text-shadow: 0 0 1px rgba(0,0,0,.35); }
 
-body[ymr-contrast="high"] { --ymr-border: rgba(255, 255, 255, 0.28); }
-body[ymr-contrast="high"] { text-shadow: 0 0 1px rgba(0, 0, 0, 0.35); }
-
-/* SMG4 preset: bundled abstract blue motif and coordinated controls. */
+/* Bundled SMG4-inspired blue patterned personal theme. */
 body[ymr-smg4-theme="true"] {
-  --ymr-accent: #72baff;
-  --ymr-panel: #174987;
-  --ymr-text: #ffffff;
-  --ymr-muted: #e0edff;
-  --ymr-border: rgba(220, 239, 255, 0.38);
-  background-color: #326fce !important;
-  background-image: var(--ymr-smg4-wallpaper) !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-attachment: fixed !important;
+  --ymr-accent: #72baff; --ymr-panel: #174987; --ymr-text: #fff;
+  --ymr-muted: #e0edff; --ymr-border: rgba(220,239,255,.38);
+  background-color: #326fce !important; background-image: var(--ymr-smg4-wallpaper) !important;
+  background-size: cover !important; background-position: center top !important; background-attachment: fixed !important;
 }
-
-body[ymr-smg4-theme="true"] ytd-app,
-body[ymr-smg4-theme="true"] html,
-html:has(body[ymr-smg4-theme="true"]) ytd-app { background: transparent !important; }
-
+body[ymr-smg4-theme="true"] ytd-app { background: transparent !important; }
 body[ymr-smg4-theme="true"] ytd-masthead,
 body[ymr-smg4-theme="true"] #masthead-container,
 body[ymr-smg4-theme="true"] #guide,
 body[ymr-smg4-theme="true"] ytd-guide-renderer,
 body[ymr-smg4-theme="true"] ytd-mini-guide-renderer,
 body[ymr-smg4-theme="true"] ytd-popup-container,
-body[ymr-smg4-theme="true"] tp-yt-iron-dropdown {
-  background-color: rgba(17, 58, 112, 0.94) !important;
-  border-color: var(--ymr-border) !important;
-}
-
+body[ymr-smg4-theme="true"] tp-yt-iron-dropdown { background-color: rgba(17,58,112,.94) !important; border-color: var(--ymr-border) !important; }
 body[ymr-smg4-theme="true"] ytd-rich-grid-renderer,
 body[ymr-smg4-theme="true"] ytd-watch-flexy,
 body[ymr-smg4-theme="true"] ytd-browse,
 body[ymr-smg4-theme="true"] ytd-search { background: transparent !important; }
 
-@keyframes ymr-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-
+@keyframes ymr-pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes ymr-loading-bob { 0%,100% { transform: translateY(2px) scale(.94); } 50% { transform: translateY(-2px) scale(1); } }
 @media (max-width: 720px) {
   body[ymr-active="true"] ytd-rich-item-renderer,
   body[ymr-active="true"] ytd-compact-video-renderer { border-radius: 8px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  body[ymr-active="true"] *,
-  body[ymr-active="true"] *::before,
-  body[ymr-active="true"] *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  body[ymr-active="true"] *, body[ymr-active="true"] *::before, body[ymr-active="true"] *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
   }
 }
